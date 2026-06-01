@@ -186,13 +186,13 @@ with tab1:
     c1, c2 = st.columns([2, 1])
     with c1:
         st.markdown("<div class='section-header'>30-Day Fleet Health Trend</div>", unsafe_allow_html=True)
-        st.plotly_chart(ch.health_trend_line(trend_df), width="stretch", config={"displayModeBar": False})
+        st.plotly_chart(ch.health_trend_line(trend_df), use_container_width=True, config={"displayModeBar": False})
     with c2:
         st.markdown("<div class='section-header'>Risk Distribution</div>", unsafe_allow_html=True)
-        st.plotly_chart(ch.risk_donut(df), width="stretch", config={"displayModeBar": False})
+        st.plotly_chart(ch.risk_donut(df), use_container_width=True, config={"displayModeBar": False})
 
     st.markdown("<div class='section-header'>Maintenance History Distribution</div>", unsafe_allow_html=True)
-    st.plotly_chart(ch.maintenance_history_chart(df), width="stretch", config={"displayModeBar": False})
+    st.plotly_chart(ch.maintenance_history_chart(df), use_container_width=True, config={"displayModeBar": False})
 
 
 # TAB 2 – ALERTS & RISK
@@ -220,7 +220,7 @@ with tab2:
 
     with r_col:
         st.markdown("<div class='section-header'>Top High-Risk Vehicles</div>", unsafe_allow_html=True)
-        st.plotly_chart(ch.top_risky_vehicles(df, n=n_top), width="stretch", config={"displayModeBar": False})
+        st.plotly_chart(ch.top_risky_vehicles(df, n=n_top), use_container_width=True, config={"displayModeBar": False})
 
 
 # TAB 3 – VEHICLE ANALYTICS
@@ -228,10 +228,10 @@ with tab3:
     c3, c4 = st.columns(2)
     with c3:
         st.markdown("<div class='section-header'>Temperature vs Health Score</div>", unsafe_allow_html=True)
-        st.plotly_chart(ch.temp_vs_health(df), width="stretch", config={"displayModeBar": False})
+        st.plotly_chart(ch.temp_vs_health(df), use_container_width=True, config={"displayModeBar": False})
     with c4:
         st.markdown("<div class='section-header'>Battery Usage vs Efficiency</div>", unsafe_allow_html=True)
-        st.plotly_chart(ch.battery_vs_efficiency(df), width="stretch", config={"displayModeBar": False})
+        st.plotly_chart(ch.battery_vs_efficiency(df), use_container_width=True, config={"displayModeBar": False})
 
     st.markdown("<div class='section-header'>Individual Vehicle Deep Dive</div>", unsafe_allow_html=True)
     unique_ids = sorted(df["Vehicle_ID"].unique())
@@ -275,7 +275,7 @@ with tab4:
     p4.metric("🤖 ML Anomalies",     anomalies)
 
     st.markdown("<div class='section-header'>Predicted Risk Score Distribution</div>", unsafe_allow_html=True)
-    st.plotly_chart(ch.risk_score_histogram(df), width="stretch", config={"displayModeBar": False})
+    st.plotly_chart(ch.risk_score_histogram(df), use_container_width=True, config={"displayModeBar": False})
 
     if "Maintenance_Urgency" in df.columns:
         st.markdown("<div class='section-header'>Maintenance Schedule by Urgency</div>", unsafe_allow_html=True)
@@ -284,7 +284,7 @@ with tab4:
             .agg(Count=("Vehicle_ID","nunique"), Avg_Health=("Vehicle_Health_Score","mean"), Avg_Risk_Score=("Combined_Risk_Score","mean"))
             .round(1).sort_values("Avg_Risk_Score", ascending=False).reset_index()
         )
-        st.dataframe(urgency_df, width="stretch", hide_index=True)
+        st.dataframe(urgency_df, use_container_width=True, hide_index=True)
 
     if "Is_Anomaly" in df.columns:
         st.markdown("<div class='section-header'>ML-Detected Anomalies</div>", unsafe_allow_html=True)
@@ -321,7 +321,7 @@ with tab4:
             anom_df = anom_df.sort_values("Anomaly_Pct", ascending=False)
 
         anom_df = anom_df.reset_index(drop=True).rename(columns=active_rename)
-        st.dataframe(anom_df, width="stretch", hide_index=True)
+        st.dataframe(anom_df, use_container_width=True, hide_index=True)
 
     st.markdown("<div class='section-header'>Recommendation Frequency</div>", unsafe_allow_html=True)
     rec_counts = df["Recommendation"].value_counts().reset_index()
@@ -358,5 +358,5 @@ with tab5:
     ]
     show_cols = [c for c in show_cols if c in display_df.columns]
     st.dataframe(display_df[show_cols].reset_index(drop=True),
-                 width="stretch", hide_index=True, height=500)
+                 use_container_width=True, hide_index=True, height=500)
     st.caption(f"Showing {len(display_df)} records")
