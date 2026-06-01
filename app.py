@@ -78,6 +78,18 @@ div[data-testid="stFileUploader"] button {
 }
 div[data-testid="stFileUploader"] button:hover { background: #2563eb !important; }
 
+/* Download button in sidebar */
+section[data-testid="stSidebar"] .stDownloadButton button {
+    background: #2563eb !important; color: #ffffff !important;
+    border: none !important; border-radius: 8px !important;
+    font-size: 13px !important; font-weight: 600 !important;
+    padding: 10px 16px !important; width: 100% !important;
+    cursor: pointer !important;
+}
+section[data-testid="stSidebar"] .stDownloadButton button:hover {
+    background: #1d4ed8 !important;
+}
+
 div[data-testid="stDataFrame"] { border-radius: 10px; overflow: hidden; }
 h1 { color: #0f172a !important; }
 h2, h3 { color: #1e293b !important; }
@@ -130,7 +142,6 @@ with st.sidebar:
 
     st.markdown("---")
     st.markdown("### 📥 Export")
-    export_btn = st.button("⬇️ Download Report (CSV)")
 
 
 # ── LOAD & FILTER ─────────────────────────────────────────────────────────
@@ -143,9 +154,14 @@ df = df[df["Operational_Pattern"].isin(pattern_filter)]
 if alert_filter:
     df = df[df["Maintenance_Alert_Bool"]]
 
-if export_btn:
-    csv = df.to_csv(index=False).encode("utf-8")
-    st.sidebar.download_button("📄 Download CSV", csv, "fleetiq_report.csv", "text/csv")
+csv = df_raw.to_csv(index=False).encode("utf-8")
+st.sidebar.download_button(
+    label="⬇️ Download Report (CSV)",
+    data=csv,
+    file_name="fleetiq_report.csv",
+    mime="text/csv",
+    use_container_width=True,
+)
 
 alerts = generate_alerts(df)
 stats  = get_summary_stats(df)
